@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1e7df">
+<title>我的婚紗減脂日記</title>
+<style>
+:root{--bg:#faf7f3;--card:#fff;--ink:#51443f;--muted:#8d817b;--accent:#a97870;--line:#eadfd8;--soft:#f4ece6;--green:#e8eee5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif}
+.app{max-width:760px;margin:auto;padding:16px 14px 40px}.hero{background:#f1e7df;border-radius:22px;padding:22px;color:#57413c;margin-bottom:16px}.eyebrow{font-size:11px;letter-spacing:2px}.hero h1{font-size:27px;margin:12px 0 6px}.hero p{margin:0;font-size:14px}.goals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.goal{background:#ffffffa6;border-radius:14px;padding:12px}.goal strong{display:block;font-size:25px;margin:5px 0}
+nav{display:flex;overflow:auto;border-bottom:1px solid var(--line);margin-bottom:17px}nav button{flex:1;min-width:75px;padding:12px 5px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font-size:13px}nav button.active{color:var(--ink);border-color:var(--accent);font-weight:700}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:13px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.metric{background:var(--soft);padding:11px;border-radius:13px}.metric b{display:block;font-size:21px;margin-top:4px}.muted,.hint{color:var(--muted)}.small{font-size:12px}.field{display:block;margin:10px 0}.field span{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fcfaf8;color:var(--ink);font:inherit;min-width:0}input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}button{cursor:pointer;font:inherit}.primary{background:var(--accent);color:white;border:0;border-radius:11px;padding:11px 15px;font-weight:650}.secondary{background:white;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px}.full{width:100%}.pill{background:var(--soft);border-radius:30px;padding:5px 10px;font-size:12px}
+.bar{height:8px;background:var(--line);border-radius:20px;overflow:hidden;margin:6px 0 12px}.bar>div{height:100%;background:var(--accent);border-radius:20px;width:0}
+.foodrow{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}.foodrow:last-child{border:0}
+.daygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.daybtn{border:1px solid var(--line);background:white;border-radius:11px;padding:11px 7px;font-size:12px}.daybtn.active{background:var(--green);border-color:#c5d8c2}
+section[hidden]{display:none!important}.checkgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}.checkgrid label,.checkline{display:flex;align-items:center;gap:8px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(min-width:600px){.app{padding:25px}.daygrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hero">
+ <div class="eyebrow">MY BRIDAL FITNESS JOURNAL</div><h1>婚紗倒數計畫 ♡</h1><p>每天進步一點點，成為喜歡的自己。</p>
+ <div class="goals"><div class="goal"><span class="small">婚紗拍攝目標</span><strong>55–56 kg</strong><span class="small">2027 年 3 月</span></div><div class="goal"><span class="small">婚禮目標</span><strong>52 kg</strong><span class="small">2027 年 9 月</span></div></div>
+</header>
+<nav>
+<button class="active" data-tab="today">☀️ 今日紀錄</button><button data-tab="workout">🏃 運動課表</button><button data-tab="progress">♡ 體態追蹤</button><button data-tab="history">▤ 歷史紀錄</button>
+</nav>
+<section id="today">
+ <div class="row"><div><h2>每日打卡</h2><div class="small muted">選擇日期，記錄今天的努力</div></div><input id="date" type="date" style="max-width:155px"></div>
+ <div class="panel"><b>今日身體數據</b><div class="grid">
+  <label class="field"><span>體重 kg</span><input id="weight" type="number" step=".1" placeholder="62.0"></label><label class="field"><span>腰圍 cm</span><input id="waist" type="number" step=".1" placeholder="選填"></label>
+  <label class="field"><span>臀圍 cm</span><input id="hip" type="number" step=".1" placeholder="選填"></label><label class="field"><span>睡眠時數</span><input id="sleep" type="number" step=".5" placeholder="例如 7"></label>
+ </div></div>
+ <div class="panel"><div class="row"><b>今日飲食紀錄</b><span class="pill" id="cal-label">0 / 1450 kcal</span></div>
+  <div class="grid3" style="margin:12px 0"><div class="metric"><span class="small muted">熱量</span><b id="cal-total">0</b><span class="small muted">kcal</span></div><div class="metric"><span class="small muted">蛋白質</span><b id="protein-total">0</b><span class="small muted">g / 100g</span></div><div class="metric"><span class="small muted">飲食筆數</span><b id="food-count">0</b><span class="small muted">筆</span></div></div>
+  <div class="small row"><span>熱量進度</span><span id="cal-percent">0%</span></div><div class="bar"><div id="cal-bar"></div></div><div class="small row"><span>蛋白質進度</span><span id="protein-percent">0%</span></div><div class="bar"><div id="protein-bar"></div></div>
+  <div class="grid"><label class="field"><span>餐別</span><select id="meal"><option>早餐</option><option>午餐</option><option>下午點心</option><option>晚餐</option><option>其他</option></select></label><label class="field"><span>食物名稱</span><input id="food-name" placeholder="例如：雞胸肉"></label><label class="field"><span>熱量 kcal</span><input id="food-cal" type="number" min="0" placeholder="例如：165"></label><label class="field"><span>蛋白質 g</span><input id="food-protein" type="number" min="0" step=".1" placeholder="例如：31"></label></div>
+  <button class="primary full" id="add-food">＋ 新增飲食紀錄</button><div id="food-list" class="small" style="margin-top:8px"></div><p class="hint small">食物熱量與蛋白質請依包裝標示或食物資料估算；未輸入的食物不會自動計算。</p>
+ </div>
+ <div class="panel"><b>今日喝水</b><div class="row" style="margin:10px 0"><div><strong style="font-size:25px" id="water-total">0</strong><span class="muted"> / 2000 ml</span></div><span class="small muted" id="water-percent">0%</span></div><div class="bar"><div id="water-bar"></div></div><div class="grid3"><button class="secondary" data-water="250">+250</button><button class="secondary" data-water="300">+300</button><button class="secondary" data-water="500">+500</button></div><button class="secondary full" style="margin-top:8px" data-water="-250">−250 ml</button></div>
+ <div class="panel"><b>今日活動量</b><label class="field"><span>今日步數</span><input id="steps" type="number" min="0" placeholder="輸入手機健康 App 的步數"></label><div class="bar"><div id="steps-bar"></div></div><div class="small muted row"><span>0 步</span><span>4,000 步目標</span></div><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div class="checkgrid"><label><input type="checkbox" id="workout-done">完成今日運動</label><label><input type="checkbox" id="stretch-done">完成伸展</label></div></div>
+ <div class="panel"><b>每日習慣打卡</b><div class="checkgrid" style="margin-top:12px"><label><input type="checkbox" class="habit" value="protein">蛋白質吃足</label><label><input type="checkbox" class="habit" value="vegetables">吃足蔬菜</label><label><input type="checkbox" class="habit" value="water">喝足水分</label><label><input type="checkbox" class="habit" value="steps">達到步數目標</label><label><input type="checkbox" class="habit" value="sleep">睡眠充足</label><label><input type="checkbox" class="habit" value="balance">沒有極端節食</label></div></div>
+ <div class="panel"><label class="field"><span>今天的心得／備註</span><textarea id="note" rows="3" placeholder="例如：晚餐吃得比較多、運動後肌肉痠痛、生理期……"></textarea></label></div>
+ <button class="primary full" id="save-day">儲存今日紀錄 ✓</button><div class="small muted" id="save-status" style="text-align:center;margin:10px"></div>
+</section>
+<section id="workout" hidden><h2>每週居家運動課表</h2><p class="small muted">徒手訓練・每次約 30–40 分鐘</p><div class="daygrid" id="week-workouts"></div><div class="panel" id="workout-detail" style="margin-top:13px"></div><div class="panel"><b>運動提醒</b><p class="small muted">每次先暖身 5 分鐘，結束伸展 3–5 分鐘。第一週可先做 2 組，熟悉動作後再增加至 3 組。若有疼痛或暈眩請停止。</p></div></section>
+<section id="progress" hidden><h2>我的體態進度 ♡</h2><div class="panel"><b>目標體重</b><div class="grid" style="margin:12px 0"><div class="metric"><span class="small muted">婚紗拍攝</span><b>55–56 kg</b><span class="small muted">2027 / 03</span></div><div class="metric"><span class="small muted">婚禮</span><b>52 kg</b><span class="small muted">2027 / 09</span></div></div><div class="small muted">以 62 kg 作為起始參考</div><p class="small row"><span>第一階段（至 56 kg）</span><b id="stage1">尚未開始</b></p><div class="bar"><div id="stage1-bar"></div></div><p class="small row"><span>第二階段（至 52 kg）</span><b id="stage2">尚未開始</b></p><div class="bar"><div id="stage2-bar"></div></div></div>
+ <div class="panel"><b>最近體重紀錄</b><div id="weight-history" class="small muted" style="margin-top:10px">儲存每日體重後，就會顯示在這裡。</div></div><div class="panel"><b>本週執行狀況</b><div class="grid" style="margin-top:10px"><div class="metric"><span class="small muted">完成運動日</span><b id="week-count">0 / 5</b></div><div class="metric"><span class="small muted">平均每日步數</span><b id="week-steps">0</b></div></div></div><button class="secondary full" id="export-csv">下載我的紀錄 CSV</button>
+</section>
+<section id="history" hidden><h2>每日歷史紀錄</h2><p class="small muted">點選日期可以回到當天修改。</p><div id="history-list"></div><button class="secondary full" id="backup-json" style="margin-top:10px">匯出完整備份 JSON</button><label class="secondary full" style="display:block;text-align:center;margin-top:9px">匯入備份 JSON<input id="import-json" type="file" accept=".json,application/json" hidden></label></section>
+<div class="footer">慢慢來，也是在前進。♡<br>資料保存在此瀏覽器，請定期匯出備份。</div>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),KEY='bridal_fitness_journal_v1';
+const today=()=>{let d=new Date(),z=new Date(d.getTime()-d.getTimezoneOffset()*60000);return z.toISOString().slice(0,10)};
+const blank=()=>({weight:'',waist:'',hip:'',sleep:'',steps:'',water:0,foods:[],workout:false,stretch:false,habits:[],note:''});
+let records={};try{records=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+let date=today(),selectedWorkout=0;
+const days=['星期一','星期二','星期三','星期四','星期五','星期六','星期日'];
+const routines=[
+{name:'臀腿＋下腹',time:'35–40 分鐘',moves:[['深蹲',3,'15 下'],['臀橋',3,'20 下'],['後跨弓箭步',2,'每側 10 下'],['側躺抬腿',2,'每側 15 下'],['死蟲式',3,'每側 10 下'],['反向捲腹',2,'12 下']]},
+{name:'有氧＋腰腹',time:'30–35 分鐘',moves:[['原地踏步',3,'40 秒'],['低衝擊開合步',3,'40 秒'],['原地抬膝',3,'40 秒'],['左右側踏步',3,'40 秒'],['站姿轉體',3,'40 秒'],['平板支撐',2,'20–30 秒']]},
+{name:'背部＋手臂',time:'35–40 分鐘',moves:[['俯臥 Y 字抬手',3,'12 下'],['俯臥 T 字抬手',3,'12 下'],['俯臥 W 字夾背',2,'12 下'],['靠牆伏地挺身',3,'12 下'],['四足跪姿對側伸展',2,'每側 12 下'],['手臂畫圈',2,'正反各 30 秒']]},
+{name:'休息＋伸展',time:'10–15 分鐘',moves:[['貓牛式',1,'1 分鐘'],['嬰兒式',1,'1 分鐘'],['大腿前側伸展',1,'每側 1 分鐘'],['臀部伸展',1,'2 分鐘'],['肩頸伸展',1,'2 分鐘']]},
+{name:'全身肌力＋核心',time:'35–40 分鐘',moves:[['深蹲',3,'15 下'],['臀橋',3,'15 下'],['鳥狗式',3,'每側 10 下'],['膝蓋伏地挺身',2,'10 下'],['死蟲式',3,'每側 10 下'],['側棒式（膝蓋著地）',2,'每側 20 秒']]},
+{name:'有氧＋臀腿',time:'30–40 分鐘',moves:[['原地快走',1,'5 分鐘'],['左右側踏步',3,'1 分鐘'],['原地抬膝',3,'1 分鐘'],['站姿後抬腿',3,'每側 15 下'],['站姿側抬腿',2,'每側 15 下'],['慢速原地踏步',1,'5 分鐘']]},
+{name:'完全休息',time:'休息日',moves:[['輕鬆散步（選擇性）',1,'10 分鐘'],['舒服伸展（選擇性）',1,'5 分鐘']]}
+];
+function get(){return records[date]||blank()}function save(){records[date]=get();try{localStorage.setItem(KEY,JSON.stringify(records));$('save-status').textContent='已儲存 ✓ '+date}catch(e){$('save-status').textContent='儲存空間不可用，請匯出備份。'}}
+function n(v){return Number(v)||0}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function refreshMetrics(){let r=get(),cal=r.foods.reduce((a,x)=>a+n(x.cal),0),p=r.foods.reduce((a,x)=>a+n(x.protein),0);$('cal-total').textContent=cal;$('protein-total').textContent=p.toFixed(1).replace(/\.0$/,'');$('food-count').textContent=r.foods.length;$('cal-label').textContent=cal+' / 1450 kcal';$('cal-percent').textContent=Math.round(cal/1450*100)+'%';$('cal-bar').style.width=Math.min(100,cal/1450*100)+'%';$('protein-percent').textContent=Math.round(p/100*100)+'%';$('protein-bar').style.width=Math.min(100,p/100*100)+'%';$('water-total').textContent=n(r.water);$('water-percent').textContent=Math.round(r.water/2000*100)+'%';$('water-bar').style.width=Math.min(100,r.water/2000*100)+'%';$('steps-bar').style.width=Math.min(100,n(r.steps)/4000*100)+'%'}
+function foodRender(){let r=get();$('food-list').innerHTML=r.foods.length?r.foods.map((f,i)=>`<div class="foodrow"><div><b>${esc(f.name)}</b><div class="small muted">${esc(f.meal)} · ${f.cal} kcal · 蛋白質 ${f.protein}g</div></div><button class="secondary small" data-remove="${i}">刪除</button></div>`).join(''):'<p class="small muted">尚未新增飲食紀錄</p>'}
+function load(){let r=get();['weight','waist','hip','sleep','steps','note'].forEach(k=>$(k).value=r[k]??'');$('workout-done').checked=!!r.workout;$('stretch-done').checked=!!r.stretch;document.querySelectorAll('.habit').forEach(c=>c.checked=(r.habits||[]).includes(c.value));foodRender();refreshMetrics();$('save-status').textContent=records[date]?'已載入紀錄':'填寫後記得儲存'}
+['weight','waist','hip','sleep','steps','note'].forEach(k=>$(k).addEventListener('input',()=>{let r=get();r[k]=$(k).value;records[date]=r;refreshMetrics()}));
+['workout-done','stretch-done'].forEach(id=>$(id).addEventListener('change',()=>{let r=get();r[id==='workout-done'?'workout':'stretch']=$(id).checked;records[date]=r}));
+document.querySelectorAll('.habit').forEach(c=>c.addEventListener('change',()=>{let r=get();r.habits=[...document.querySelectorAll('.habit:checked')].map(x=>x.value);records[date]=r}));
+$('date').value=date;$('date').addEventListener('change',e=>{date=e.target.value||today();load();renderProgress();renderHistory()});
+$('add-food').addEventListener('click',()=>{let name=$('food-name').value.trim(),cal=$('food-cal').value,p=$('food-protein').value;if(!name||cal===''||p===''){alert('請填寫食物名稱、熱量及蛋白質。');return}let r=get();r.foods.push({meal:$('meal').value,name,cal:n(cal),protein:n(p)});records[date]=r;$('food-name').value='';$('food-cal').value='';$('food-protein').value='';foodRender();refreshMetrics()});
+$('food-list').addEventListener('click',e=>{let b=e.target.closest('[data-remove]');if(!b)return;let r=get();r.foods.splice(+b.dataset.remove,1);records[date]=r;foodRender();refreshMetrics()});
+document.querySelectorAll('[data-water]').forEach(b=>b.addEventListener('click',()=>{let r=get();r.water=Math.max(0,n(r.water)+n(b.dataset.water));records[date]=r;refreshMetrics()}));
+$('save-day').addEventListener('click',()=>{let r=get();['weight','waist','hip','sleep','steps','note'].forEach(k=>r[k]=$(k).value);r.workout=$('workout-done').checked;r.stretch=$('stretch-done').checked;r.habits=[...document.querySelectorAll('.habit:checked')].map(x=>x.value);records[date]=r;save();renderProgress();renderHistory()});
+$('week-workouts').innerHTML=routines.map((w,i)=>`<button class="daybtn ${i===selectedWorkout?'active':''}" data-routine="${i}"><b>${days[i]}</b><br>${w.name}</button>`).join('');
+function workoutDetail(){let w=routines[selectedWorkout];$('workout-detail').innerHTML=`<div class="row"><b>${days[selectedWorkout]}｜${w.name}</b><span class="pill">${w.time}</span></div><p class="small muted">依序完成，每組休息約 30–45 秒。</p>${w.moves.map(m=>`<div class="foodrow"><span>${m[0]}</span><span class="small muted">${m[1]} 組 × ${m[2]}</span></div>`).join('')}`}
+$('week-workouts').addEventListener('click',e=>{let b=e.target.closest('[data-routine]');if(!b)return;selectedWorkout=+b.dataset.routine;document.querySelectorAll('[data-routine]').forEach(x=>x.classList.toggle('active',+x.dataset.routine===selectedWorkout));workoutDetail()});workoutDetail();
+function weekKeys(){let d=new Date(date+'T12:00:00'),n=(d.getDay()+6)%7;d.setDate(d.getDate()-n);return Array.from({length:7},(_,i)=>{let x=new Date(d);x.setDate(d.getDate()+i);return x.toISOString().slice(0,10)})}
+function renderProgress(){let vals=Object.entries(records).filter(([k,v])=>v.weight!==''&&n(v.weight)>0).sort((a,b)=>a[0].localeCompare(b[0]));let current=vals.length?n(vals[vals.length-1][1].weight):62,p1=Math.max(0,Math.min(100,(62-current)/6*100)),p2=Math.max(0,Math.min(100,(62-current)/10*100));$('stage1').textContent=current<=56?'已達成':(62-current).toFixed(1)+' / 6 kg';$('stage1-bar').style.width=p1+'%';$('stage2').textContent=current<=52?'已達成':(62-current).toFixed(1)+' / 10 kg';$('stage2-bar').style.width=p2+'%';$('weight-history').innerHTML=vals.length?vals.slice(-8).reverse().map(([d,v])=>`<div class="foodrow"><span>${d}</span><b>${v.weight} kg</b></div>`).join(''):'尚無體重紀錄';let keys=weekKeys(),done=keys.filter(k=>records[k]?.workout).length,steps=keys.reduce((a,k)=>a+n(records[k]?.steps),0);$('week-count').textContent=done+' / 5';$('week-steps').textContent=Math.round(steps/7).toLocaleString()}
+function renderHistory(){let keys=Object.keys(records).sort().reverse();$('history-list').innerHTML=keys.length?keys.map(k=>{let r=records[k],cal=(r.foods||[]).reduce((a,f)=>a+n(f.cal),0);return `<button class="panel full row" style="text-align:left;margin-bottom:8px" data-history="${k}"><span><b>${k}</b><br><span class="small muted">體重 ${r.weight||'—'} kg · ${cal} kcal · 步數 ${n(r.steps).toLocaleString()}</span></span><span>›</span></button>`}).join(''):'<div class="panel small muted">尚無紀錄，完成今天的打卡後就會出現在這裡。</div>'}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));['today','workout','progress','history'].forEach(k=>$(k).hidden=b.dataset.tab!==k);if(b.dataset.tab==='progress')renderProgress();if(b.dataset.tab==='history')renderHistory()}));
+$('history-list').addEventListener('click',e=>{let b=e.target.closest('[data-history]');if(!b)return;date=b.dataset.history;$('date').value=date;load();document.querySelector('[data-tab="today"]').click()});
+function download(name,data,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('export-csv').addEventListener('click',()=>{let rows=[['日期','體重','腰圍','臀圍','熱量','蛋白質','喝水ml','步數','運動','睡眠','備註']];Object.keys(records).sort().forEach(k=>{let r=records[k];rows.push([k,r.weight,r.waist,r.hip,r.foods.reduce((a,f)=>a+n(f.cal),0),r.foods.reduce((a,f)=>a+n(f.protein),0),r.water,r.steps,r.workout?'是':'否',r.sleep,r.note])});download('婚紗減脂紀錄.csv','\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')});
+$('backup-json').addEventListener('click',()=>download('婚紗減脂備份.json',JSON.stringify(records,null,2),'application/json'));
+$('import-json').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!d||Array.isArray(d)||typeof d!=='object')throw Error();records={...records,...d};localStorage.setItem(KEY,JSON.stringify(records));load();renderHistory();renderProgress();alert('備份匯入完成。')}catch(err){alert('檔案格式不正確，無法匯入。')}e.target.value=''});
+load();renderProgress();renderHistory();
+})();
+</script>
+</body>
+</html>
