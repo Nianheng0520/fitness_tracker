@@ -1,2 +1,0 @@
-# fitness_tracker
-bridal_fitness_tracker
